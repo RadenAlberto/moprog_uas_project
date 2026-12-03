@@ -53,6 +53,10 @@ class MainNavigation extends StatelessWidget {
 
     final wide = MediaQuery.sizeOf(context).width >= _wideBreakpoint;
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final cardColor = Theme.of(context).cardColor;
+    final unselectedColor = isDark ? Colors.white70 : Colors.black54;
+
     final Widget body = wide
         ? Row(
             children: [
@@ -60,17 +64,18 @@ class MainNavigation extends StatelessWidget {
                 selectedIndex: currentTab,
                 onDestinationSelected: appState.setTab,
                 labelType: NavigationRailLabelType.all,
-                backgroundColor: Colors.white,
+                backgroundColor: cardColor,
                 selectedIconTheme: const IconThemeData(color: AppColors.red),
                 selectedLabelTextStyle: const TextStyle(
                   color: AppColors.red,
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                 ),
-                unselectedLabelTextStyle: const TextStyle(
-                  color: Colors.black54,
+                unselectedLabelTextStyle: TextStyle(
+                  color: unselectedColor,
                   fontSize: 11,
                 ),
+                unselectedIconTheme: IconThemeData(color: unselectedColor),
                 destinations: [
                   const NavigationRailDestination(
                     icon: Icon(Icons.home_outlined),
@@ -124,9 +129,9 @@ class MainNavigation extends StatelessWidget {
                   currentIndex: currentTab,
                   onTap: appState.setTab,
                   type: BottomNavigationBarType.fixed,
-                  backgroundColor: Colors.white,
+                  backgroundColor: cardColor,
                   selectedItemColor: AppColors.red,
-                  unselectedItemColor: Colors.black54,
+                  unselectedItemColor: unselectedColor,
                   selectedFontSize: 11,
                   unselectedFontSize: 11,
                   items: [

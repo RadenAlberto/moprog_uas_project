@@ -147,9 +147,10 @@ class _HomeHeader extends StatelessWidget {
     );
     final unread = context.select<AppState, int>((s) => s.unreadNewsCount);
     final greeting = greetingFor(DateTime.now());
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
-      color: Colors.white,
+      color: Theme.of(context).cardColor,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(
         children: [
@@ -159,12 +160,13 @@ class _HomeHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'UNIQLO PLUS',
                   style: TextStyle(
                     fontWeight: FontWeight.w900,
                     fontSize: 16,
                     letterSpacing: 0.4,
+                    color: isDark ? Colors.white : AppColors.ink,
                   ),
                 ),
                 Text(
@@ -178,7 +180,7 @@ class _HomeHeader extends StatelessWidget {
           ),
           IconButton(
             tooltip: 'Informasi',
-            icon: const Icon(Icons.info_outline, color: Colors.black87),
+            icon: Icon(Icons.info_outline, color: isDark ? Colors.white70 : Colors.black87),
             onPressed: () => pushPage(context, const InformationPage()),
           ),
           IconButton(
@@ -186,18 +188,22 @@ class _HomeHeader extends StatelessWidget {
             icon: Badge(
               isLabelVisible: unread > 0,
               label: Text('$unread'),
-              child: const Icon(
+              child: Icon(
                 Icons.notifications_none_outlined,
+                color: isDark ? Colors.white70 : Colors.black87,
               ),
             ),
             onPressed: () => pushPage(context, const NotificationsPage()),
           ),
           ValueListenableBuilder<bool>(
             valueListenable: themeNotifier,
-            builder: (context, isDark, _) {
+            builder: (context, isDarkTheme, _) {
               return IconButton(
-                tooltip: isDark ? 'Soft Off-White Mode' : 'Dark Mode',
-                icon: Icon(isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
+                tooltip: isDarkTheme ? 'Soft Off-White Mode' : 'Dark Mode',
+                icon: Icon(
+                  isDarkTheme ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+                  color: isDark ? Colors.white70 : Colors.black87,
+                ),
                 onPressed: () => themeNotifier.value = !themeNotifier.value,
               );
             },
@@ -214,8 +220,9 @@ class _SearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
-      color: Colors.white,
+      color: Theme.of(context).cardColor,
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       child: GestureDetector(
         onTap: () => pushPage(context, const SearchPage()),
@@ -223,16 +230,16 @@ class _SearchField extends StatelessWidget {
           height: 44,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           decoration: BoxDecoration(
-            color: const Color(0xFFF2F2F2),
+            color: isDark ? const Color(0xFF2A2A35) : const Color(0xFFF2F2F2),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: const Row(
+          child: Row(
             children: [
-              Icon(Icons.search, color: Colors.black54),
-              SizedBox(width: 8),
+              Icon(Icons.search, color: isDark ? Colors.white54 : Colors.black54),
+              const SizedBox(width: 8),
               Text(
                 'Cari AIRism, HEATTECH, Kemeja...',
-                style: TextStyle(fontSize: 13, color: Colors.grey),
+                style: TextStyle(fontSize: 13, color: isDark ? Colors.white54 : Colors.grey),
               ),
             ],
           ),
