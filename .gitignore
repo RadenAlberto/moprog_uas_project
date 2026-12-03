@@ -53,5 +53,5 @@ app.*.map.json
 .env
 **/.env
 backend/.env
-# *.sqlite3
+*.sqlite3
 backend/__pycache__/
