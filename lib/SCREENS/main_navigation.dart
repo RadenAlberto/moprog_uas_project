@@ -122,7 +122,11 @@ class MainNavigation extends StatelessWidget {
           if (!didPop) appState.setTab(0);
         },
         child: Scaffold(
-          body: body,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          body: Container(
+            color: Theme.of(context).scaffoldBackgroundColor,
+            child: body,
+          ),
           bottomNavigationBar: wide
               ? null
               : BottomNavigationBar(
