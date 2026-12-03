@@ -39,12 +39,17 @@ class UniqloPlusApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'UNIQLO PLUS',
-      debugShowCheckedModeBanner: false,
-      theme: buildAppTheme(),
-      // Animasi logo dulu, lalu masuk ke aplikasi.
-      home: const IntroGate(child: MainNavigation()),
+    return ValueListenableBuilder<bool>(
+      valueListenable: themeNotifier,
+      builder: (context, isDark, child) {
+        return MaterialApp(
+          title: 'UNIQLO PLUS',
+          debugShowCheckedModeBanner: false,
+          theme: isDark ? buildDarkTheme() : buildAppTheme(),
+          // Animasi logo dulu, lalu masuk ke aplikasi.
+          home: const IntroGate(child: MainNavigation()),
+        );
+      },
     );
   }
 }

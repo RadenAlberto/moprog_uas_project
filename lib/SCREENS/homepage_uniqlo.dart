@@ -188,10 +188,19 @@ class _HomeHeader extends StatelessWidget {
               label: Text('$unread'),
               child: const Icon(
                 Icons.notifications_none_outlined,
-                color: Colors.black87,
               ),
             ),
             onPressed: () => pushPage(context, const NotificationsPage()),
+          ),
+          ValueListenableBuilder<bool>(
+            valueListenable: themeNotifier,
+            builder: (context, isDark, _) {
+              return IconButton(
+                tooltip: isDark ? 'Soft Off-White Mode' : 'Dark Mode',
+                icon: Icon(isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
+                onPressed: () => themeNotifier.value = !themeNotifier.value,
+              );
+            },
           ),
         ],
       ),

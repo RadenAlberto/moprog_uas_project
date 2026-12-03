@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// Notifier global untuk mode tema (Default: Dark Mode = true).
+final ValueNotifier<bool> themeNotifier = ValueNotifier<bool>(true);
+
 /// Warna dan gaya bersama agar tampilan konsisten di seluruh aplikasi.
 class AppColors {
   AppColors._();
@@ -36,7 +39,7 @@ class AppShadows {
   ];
 }
 
-/// Dekorasi kartu putih berbayang lembut.
+/// Dekorasi kartu berbayang lembut.
 BoxDecoration cardDecoration({
   double radius = 16,
   Color color = AppColors.surface,
@@ -51,6 +54,7 @@ BoxDecoration cardDecoration({
   );
 }
 
+/// Soft Off-White Mode (Light Mode alternatif).
 ThemeData buildAppTheme() {
   final scheme = ColorScheme.fromSeed(
     seedColor: AppColors.red,
@@ -70,6 +74,50 @@ ThemeData buildAppTheme() {
       centerTitle: true,
       titleTextStyle: TextStyle(
         color: AppColors.ink,
+        fontSize: 16,
+        fontWeight: FontWeight.w800,
+        letterSpacing: 0.8,
+      ),
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith<Color?>((states) {
+        if (states.contains(WidgetState.selected)) return AppColors.red;
+        return null;
+      }),
+    ),
+    snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+  );
+}
+
+/// Dark Mode (Default).
+ThemeData buildDarkTheme() {
+  const darkBg = Color(0xFF121212);
+  const darkSurface = Color(0xFF1E1E24);
+  const darkText = Color(0xFFF1F1F5);
+  const darkMuted = Color(0xFF9E9EA7);
+  const darkLine = Color(0xFF2C2C35);
+
+  final scheme = ColorScheme.fromSeed(
+    seedColor: AppColors.red,
+    brightness: Brightness.dark,
+    primary: AppColors.red,
+    surface: darkSurface,
+  );
+
+  return ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.dark,
+    colorScheme: scheme,
+    scaffoldBackgroundColor: darkBg,
+    cardColor: darkSurface,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: darkSurface,
+      foregroundColor: darkText,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      centerTitle: true,
+      titleTextStyle: TextStyle(
+        color: darkText,
         fontSize: 16,
         fontWeight: FontWeight.w800,
         letterSpacing: 0.8,
