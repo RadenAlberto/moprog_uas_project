@@ -89,19 +89,20 @@ ThemeData buildAppTheme() {
   );
 }
 
-/// Dark Mode (Default).
+/// Sleek Pitch Black / OLED Dark Mode (Default).
 ThemeData buildDarkTheme() {
-  const darkBg = Color(0xFF121212);
-  const darkSurface = Color(0xFF1E1E24);
-  const darkText = Color(0xFFF1F1F5);
-  const darkMuted = Color(0xFF9E9EA7);
-  const darkLine = Color(0xFF2C2C35);
+  const darkBg = Color(0xFF090D16);       // Pitch dark modern
+  const darkSurface = Color(0xFF111827);  // Sleek dark card
+  const darkText = Color(0xFFF8FAFC);     // Crisp white text
+  const darkMuted = Color(0xFF94A3B8);    // Muted slate
+  const darkLine = Color(0xFF1E293B);     // Subtle border
 
   final scheme = ColorScheme.fromSeed(
     seedColor: AppColors.red,
     brightness: Brightness.dark,
     primary: AppColors.red,
     surface: darkSurface,
+    onSurface: darkText,
   );
 
   return ThemeData(
@@ -110,6 +111,7 @@ ThemeData buildDarkTheme() {
     colorScheme: scheme,
     scaffoldBackgroundColor: darkBg,
     cardColor: darkSurface,
+    dividerColor: darkLine,
     appBarTheme: const AppBarTheme(
       backgroundColor: darkSurface,
       foregroundColor: darkText,
